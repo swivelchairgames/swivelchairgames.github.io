@@ -22,7 +22,7 @@
 @font-face{font-family:R;src:url(r.woff2);font-weight:700}
 @font-face{font-family:JB;src:url(jb.woff2);font-weight:900}
 @font-face{font-family:JR;src:url(jr.woff2);font-weight:700}
-:root{--ink:#2a1838;--yel:#ffc83a;--big:B,R,"PingFang TC","Noto Sans TC",sans-serif;--txt:X,R,"PingFang TC","Noto Sans TC",sans-serif;--pad:max(20px,env(safe-area-inset-left))}
+:root{--ink:#2a1838;--yel:#ffc83a;--big:B,R,"PingFang TC","Noto Sans TC",sans-serif;--txt:X,R,"PingFang TC","Noto Sans TC",sans-serif;--pad:max(20px,env(safe-area-inset-left));--cw:min(43vw,176px)}
 :lang(ja){--big:JB,JR,"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;--txt:X,JR,"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
 :lang(en){--big:E,X,sans-serif;--txt:X,sans-serif}
 *{box-sizing:border-box;margin:0}
@@ -36,10 +36,10 @@ h1 span{display:block}
 :lang(en) h1,:lang(ja) h1{font:400 clamp(56px,17.4vw,76px)/.94 E,sans-serif;margin-left:0}
 .tag{font-size:clamp(15px,4.35vw,17px);margin-top:14px;position:relative;z-index:1;pointer-events:none}
 .tag span{display:block}
-#go{position:absolute;right:-6px;bottom:-2px;width:min(43vw,176px);background:none;border:0;padding:0;cursor:pointer;display:block}
+#go{position:absolute;right:-6px;bottom:-2px;width:var(--cw);background:none;border:0;padding:0;cursor:pointer;display:block}
 #go svg{display:block;width:100%;height:auto;overflow:visible}
-.say{position:relative;z-index:2;display:inline-block;margin:14px 0 0;background:#fff;border-radius:16px;padding:9px 15px;font-size:16px;line-height:1.45;max-width:calc(100% - min(43vw,176px));min-height:41px}
-.say::after{content:"";position:absolute;left:100%;top:50%;margin:-8px 0 0 -2px;border:8px solid transparent;border-left:13px solid #fff;border-right:0}
+.say{position:relative;z-index:2;width:max-content;max-width:calc(100% - var(--cw) - 4px);margin:18px calc(var(--cw) + 2px) 0 auto;background:#fff;border-radius:16px;padding:9px 15px;font-size:16px;line-height:1.45;min-height:41px}
+.say::after{content:"";position:absolute;right:-11px;top:-13px;width:30px;height:32px;background:#fff;clip-path:polygon(0 48%,100% 0,64% 100%)}
 .say a{text-underline-offset:4px;text-decoration-thickness:2px}
 main{display:grid;gap:34px;margin-top:26px}
 .g{display:block;text-decoration:none}
@@ -55,17 +55,19 @@ h2,.say{text-wrap:balance}
 :lang(ja) h2,:lang(ja) .say{word-break:auto-phrase}
 .g:active img,.g:active b{transform:scale(.985)}
 footer{margin-top:44px;font-size:15px}
-.lg{display:flex;gap:8px;margin:14px 0 0 -10px}
+.th{display:inline-block;padding:10px 0;text-underline-offset:5px;text-decoration-thickness:2px}
+.lg{display:flex;gap:8px;margin:4px 0 0 -10px}
 .lg button{background:none;border:0;padding:10px;min-width:44px;min-height:44px;cursor:pointer;border-radius:12px}
 .lg button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
-@media (min-width:640px) and (max-width:899px){main{grid-template-columns:1fr 1fr;gap:34px 24px}.g:first-child{grid-column:1/-1}h1{font-size:112px}#go{width:250px;right:10px}.say{max-width:50%}}
+@media (min-width:640px) and (max-width:899px){main{grid-template-columns:1fr 1fr;gap:34px 24px}.g:first-child{grid-column:1/-1}h1{font-size:112px}:root{--cw:250px}#go{right:10px}.say{margin-right:calc(var(--cw) + 22px)}}
 @media (min-width:900px){
+ :root{--cw:clamp(150px,min(17vw,calc((100dvh - 440px)*.8)),280px)}
  body{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:0 64px;padding:0 48px}
  header{position:sticky;top:0;height:100vh;height:100dvh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding:40px 0}
  h1{font-size:clamp(86px,9.2vw,122px)}:lang(en) h1,:lang(ja) h1{font-size:clamp(76px,8vw,106px)}
  .tag{font-size:20px}.g p{font-size:18px}
- #go{left:auto;right:0;bottom:34px;width:min(66%,calc((100dvh - 470px)*.8),300px);min-width:150px}
- .say{align-self:flex-start;margin-top:auto;margin-bottom:min(16vh,130px);max-width:42%}
+ #go{right:0;bottom:34px}
+ .say{align-self:flex-end;margin:auto calc(var(--cw) + 14px) calc(var(--cw)*.72 - 40px) 0;max-width:calc(100% - var(--cw) - 14px);font-size:17px}
  main{margin:0;padding:48px 0 0;gap:48px}h2{font-size:32px}:lang(en) h2{font-size:34px}:lang(ja) h2{font-size:28px}.g{max-width:660px}.g b{font-size:22px;padding:16px 24px 17px}.g img{border-width:5px;border-radius:24px}
  footer{grid-column:2;padding-bottom:40px}
  .g:hover b{background:#f0344c}
@@ -89,15 +91,15 @@ footer{margin-top:44px;font-size:15px}
 </button>
 </header>
 <main id="m"></main>
-<footer><p id="by"></p><div class="lg" id="lg"></div></footer>
+<footer><p id="by"></p><p><a class="th" id="th" href="https://www.threads.com/@swivelchair.games"></a></p><div class="lg" id="lg"></div></footer>
 <script>
-const T={"zh":{"html":"zh-Hant","name":"辦公椅遊戲","two":"辦公椅|遊戲","tag":"做一些沒有用的小遊戲。|點開就玩，不用下載。","by":"程式、美術和音樂都是跟 Claude 一起做的。","g":[["我只是想牽車","把黃色那台牽出來。碰到隔壁，整排一起倒。","去牽車"],["下課啦！","坐辦公椅飛出學校。圈圈變綠，按一下。","起飛"],["撐住！","期末考前一晚，用手撐住越長越高的脖子。","撐撐看"]]},"ja":{"html":"ja","name":"Swivel Chair Games","two":"Swivel|Chair|Games","tag":"役に立たない小ゲーム。|タップですぐ遊べる。","by":"プログラムも絵も音楽も、Claude といっしょに作っています。","g":[["原付を出したいだけなのに","黄色い原付を出すだけ。となりに触れたら、ぜんぶ倒れる。","出してみる"],["Class Dismissed!","オフィスチェアで学校を飛び出す。輪が緑になったら、押す。","飛ぶ"],["Wobbleneck","試験の前の夜、伸びつづける首を手で支える。","支える"]]},"en":{"html":"en","name":"Swivel Chair Games","two":"Swivel|Chair|Games","tag":"Small, useless games.|Tap one and play.","by":"Code, art and music made together with Claude.","g":[["I Just Want My Scooter","Pull out the yellow one. Touch a neighbour and the whole row goes down.","Pull it out"],["Class Dismissed!","Fly out of school on a desk chair. Press when the ring turns green.","Take off"],["Wobbleneck","The night before finals, hold up a neck that won’t stop growing.","Hold on"]]}},$=i=>document.getElementById(i),U=['/scooter/','https://playgama.ai/play/2w2h5o4u6fc5j4','https://playgama.ai/play/y76dsmaycm4xfr'];
+const T={"zh":{"html":"zh-Hant","name":"辦公椅遊戲","two":"辦公椅|遊戲","tag":"做一些沒有用的小遊戲。|點開就玩，不用下載。","by":"程式、美術和音樂都是跟 Claude 一起做的。","th":"新遊戲會先貼在 Threads","g":[["我只是想牽車","把黃色那台牽出來。碰到隔壁，整排一起倒。","去牽車"],["下課啦！","坐辦公椅飛出學校。圈圈變綠，按一下。","起飛"],["撐住！","期末考前一晚，用手撐住越長越高的脖子。","撐撐看"]]},"ja":{"html":"ja","name":"Swivel Chair Games","two":"Swivel|Chair|Games","tag":"役に立たない小ゲーム。|タップですぐ遊べる。","by":"プログラムも絵も音楽も、Claude といっしょに作っています。","th":"新作は Threads でお知らせ","g":[["原付を出したいだけなのに","黄色い原付を出すだけ。となりに触れたら、ぜんぶ倒れる。","出してみる"],["Class Dismissed!","オフィスチェアで学校を飛び出す。輪が緑になったら、押す。","飛ぶ"],["Wobbleneck","試験の前の夜、伸びつづける首を手で支える。","支える"]]},"en":{"html":"en","name":"Swivel Chair Games","two":"Swivel|Chair|Games","tag":"Small, useless games.|Tap one and play.","by":"Code, art and music made together with Claude.","th":"New games show up on Threads first","g":[["I Just Want My Scooter","Pull out the yellow one. Touch a neighbour and the whole row goes down.","Pull it out"],["Class Dismissed!","Fly out of school on a desk chair. Press when the ring turns green.","Take off"],["Wobbleneck","The night before finals, hold up a neck that won’t stop growing.","Hold on"]]}},$=i=>document.getElementById(i),U=['/scooter/','https://playgama.ai/play/2w2h5o4u6fc5j4','https://playgama.ai/play/y76dsmaycm4xfr'];
 const SAY={zh:['選不出來？<br>戳我轉一圈。','暈……',n=>`玩《${n}》`,'轉椅子，隨機選一款遊戲'],ja:['迷ったら、<br>つついて。','目が回る……',n=>`「${n}」で遊ぶ`,'いすを回して、ゲームをえらぶ'],en:['Can’t decide?<br>Poke me.','Dizzy…',n=>`Play ${n}`,'Spin the chair to pick a game']};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,E=s=>s.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;');
 let L=(()=>{try{const l=localStorage.getItem('lang');if(T[l])return l}catch(e){}const q=new URLSearchParams(location.search).get('l'),n=q||(navigator.languages||[navigator.language])[0]||'';return /^zh/i.test(n)?'zh':/^ja/i.test(n)?'ja':'en'})(),last=-1,busy=false;
 function hit(k){if(!/github\.io$/.test(location.hostname))return;try{fetch('https://abacus.jasoncameron.dev/hit/swivelchairgames/home-'+k,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}}
 function draw(){const d=T[L];document.documentElement.lang=d.html;document.title=L=='zh'?'辦公椅遊戲 Swivel Chair Games':'Swivel Chair Games';
- $('n').innerHTML=d.two.split('|').map(x=>`<span>${x}</span>`).join('');$('t').innerHTML=d.tag.split('|').map(x=>`<span>${x}</span>`).join('');$('by').textContent=d.by;
+ $('n').innerHTML=d.two.split('|').map(x=>`<span>${x}</span>`).join('');$('t').innerHTML=d.tag.split('|').map(x=>`<span>${x}</span>`).join('');$('by').textContent=d.by;$('th').textContent=d.th;
  $('m').innerHTML=d.g.map((g,i)=>`<a class="g" href="${U[i]}" data-i="${i}"><img src="${i+1}-${L=='ja'?i?'en':'ja':L}.jpg" width="960" height="540" alt=""${i?' loading="lazy"':''}><div><h2>${E(g[0])}</h2><b>${E(g[2])}</b><p>${E(g[1])}</p></div></a>`).join('');
  $('lg').innerHTML=[['zh','中文'],['ja','日本語'],['en','English']].map(x=>`<button data-l="${x[0]}" lang="${T[x[0]].html}" aria-pressed="${x[0]==L}">${x[1]}</button>`).join('');
  $('go').setAttribute('aria-label',SAY[L][3]);say(last)}
